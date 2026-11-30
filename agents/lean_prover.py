@@ -9,6 +9,7 @@ il est *corrigé par un juge* qui ne sait rien de lui.
 Deux modes :
   --checker none   simule la boucle sans Lean installé (démo de la mécanique)
   --checker lean   utilise `lean` ou `lake env lean` sur le fichier écrit
+  --seed-broken    démarre sur une preuve `sorry` : le vérificateur rejette, le LLM corrige
 
 Modèle : endpoint OpenAI-compatible (DeepSeek par défaut, la clé est déjà en env).
 Aucune clé n'est écrite dans ce fichier.
@@ -29,7 +30,7 @@ import sys
 import tempfile
 
 DEFAULT_BASE_URL = os.environ.get("LEAN_PROVER_BASE_URL", "https://api.deepseek.com/v1")
-DEFAULT_MODEL = os.environ.get("LEAN_PROVER_MODEL", "deepseek-chat")
+DEFAULT_MODEL = os.environ.get("LEAN_PROVER_MODEL", "deepseek-flash")
 
 SYSTEM = """Tu es un assistant de formalisation en Lean 4 + Mathlib.
 Tu réponds UNIQUEMENT par un bloc de code Lean complet et compilable.
@@ -43,6 +44,13 @@ SEED = """import Mathlib
 
 theorem carre_somme (a b : ℝ) : (a + b)^2 = a^2 + 2*a*b + b^2 := by
   ring
+"""
+
+# Version volontairement incomplète : sert à montrer le cycle d'échec -> correction.
+BROKEN_SEED = """import Mathlib
+
+theorem carre_somme (a b : ℝ) : (a + b)^2 = a^2 + 2*a*b + b^2 := by
+  sorry
 """
 
 
@@ -108,7 +116,12 @@ def main() -> None:
     ap.add_argument("--problem", default=PROBLEM_DEFAULT)
     ap.add_argument("--max-iters", type=int, default=3)
     ap.add_argument("--checker", choices=["none", "lean"], default="none")
-    ap.add_argument("--seed", action="store_true", help="partir du fichier de départ")
+    ap.add_argument("--seed", action="store_true", help="partir du fichier de départ (preuve correcte)")
+    ap.add_argument(
+        "--seed-broken",
+        action="store_true",
+        help="partir d'une preuve avec `sorry` : montre le rejet puis la correction",
+    )
     args = ap.parse_args()
 
     messages = [
@@ -116,7 +129,7 @@ def main() -> None:
         {"role": "user", "content": f"Formalise et prouve en Lean 4 : {args.problem}"},
     ]
 
-    code = SEED if args.seed else ""
+    code = BROKEN_SEED if args.seed_broken else (SEED if args.seed else "")
     for it in range(1, args.max_iters + 1):
         print(f"\n──────── itération {it}/{args.max_iters} ────────")
         if it == 1 and not code:

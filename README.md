@@ -74,7 +74,7 @@ C'est précisément l'intérêt du troisième verbe : *vérifier*.
 
 Code : MIT. Voir `ATTRIBUTION.md` pour les sources, les figures et les citations.
 
-## Statut de vérification (25/11/2026)
+## Statut de vérification (30/11/2026)
 
 | Élément | Statut |
 |---|---|
@@ -84,7 +84,9 @@ Code : MIT. Voir `ATTRIBUTION.md` pour les sources, les figures et les citations
 | `demo/gpt2_matrices.py` | ✅ exécuté, 49 GEMM mesurés sur GPT-2 small |
 | `notebooks/01-04` | ✅ exécutés de bout en bout (nbclient) |
 | `app/simulateur.html` | ✅ JS validé syntaxiquement — à ouvrir dans un navigateur pour le rendu |
-| `app/streamlit_app.py` | ⚠️ non lancé (streamlit non installé ici) — code relu, dépendances dans `requirements.txt` |
+| `app/streamlit_app.py` | ✅ lancé (Streamlit 1.67, `AppTest` sans exception) — slider testé aux deux bornes |
 | `lean/*.lean` | ✅ **compilés** le 25/11/2026 (Lean 4.37.0-rc1 + Mathlib cf28751) |
-| `agents/lean_prover.py` | ⚠️ logique testable en `--checker none`, nécessite une clé API |
+| `agents/lean_prover.py` | ✅ testé le 30/11/2026 (`--seed-broken --max-iters 3`, DeepSeek) : rejet `sorry` puis correction acceptée en 2 s — la démo montre enfin le cycle complet |
+| liens externes | ✅ revérifiés le 30/11/2026 (`live.lean-lang.org` 200 ; l'ancien `lean4web-editor.vercel.app` renvoie 404) |
+| démos `demo/*.py` | ✅ réexécutées le 30/11/2026 (strassen, tensor_rank, complexity, gpt2_matrices — rc=0) |
 

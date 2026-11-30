@@ -73,14 +73,14 @@ for name, w in EXPO.items():
     rows.append({"Algorithme": name, "Exposant w": f"{w:.4f}", "Opérations": fmt(val), "Gain vs scolaire": f"×{gain:.1f}"})
 
 df = pd.DataFrame(rows)
-st.dataframe(df, use_container_width=True, hide_index=True)
+st.dataframe(df, width="stretch", hide_index=True)
 
 # Bar chart
 fig = px.bar(df, x="Algorithme", y="Opérations", color="Algorithme",
              color_discrete_map=COLORS, log_y=True,
              title=f"Complexité en multiplications scalaires pour n = {human(n)}")
 fig.update_layout(showlegend=False, yaxis_title="Opérations (échelle log)")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # Crossover note
 st.divider()
@@ -104,6 +104,6 @@ cross = pd.DataFrame([
     {"Algorithme": "9/4 (2,25)", "C/C₀": 1000, "n*": 1000**(1/(3-2.25))},
 ])
 cross["n*"] = cross["n*"].apply(lambda x: f"{x:.2e}")
-st.dataframe(cross, use_container_width=True, hide_index=True)
+st.dataframe(cross, width="stretch", hide_index=True)
 
 st.caption("⚠️ Exposants théoriques — pas des mesures de vitesse réelle. À n = 10⁹, le 9/4 gagne un facteur 5,6 millions sur le scolaire, mais le croisement pratique reste hors de portée.")

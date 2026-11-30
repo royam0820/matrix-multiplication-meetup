@@ -201,6 +201,9 @@ def close_slide():
          "le simulateur et les fichiers Lean sont dans le dépôt du Meetup.",
          size=18, color=GREY, spacing=1.25)
     text(s, 0.62, 5.6, 7.0, 0.5, "Anne-Marie Roy · Code Academy 123", size=14, color=GOLD)
+    text(s, 0.62, 4.85, 11.8, 0.5,
+         "github.com/royam0820/matrix-multiplication-meetup",
+         size=19, color=GOLD, font=CODE_FONT)
     return s
 
 

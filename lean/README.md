@@ -18,8 +18,16 @@ les trois fichiers compilent sans erreur ni avertissement.
 ## Comment tester (zéro installation)
 
 1. Ouvrez <https://live.lean-lang.org/>
-2. Copiez-collez le contenu d'un fichier dans l'éditeur
-3. Lean vérifie en temps réel — les coches vertes = succès
+2. **Choisissez la version Mathlib** dans le sélecteur de version / de projet
+   (les fichiers commencent par `import Mathlib` : sans Mathlib, l'import est
+   inconnu et tout le fichier passe en rouge). Le premier chargement télécharge
+   les `.olean` — à faire **avant** la démo, pas pendant.
+3. Copiez-collez le contenu d'un fichier dans l'éditeur
+4. Lean vérifie en temps réel — les coches vertes = succès
+
+> Le lien `lean4web-editor.vercel.app` utilisé dans la première version du kit
+> est **mort** (`404 DEPLOYMENT_NOT_FOUND`). Vérifié le 30/11/2026 :
+> `live.lean-lang.org` répond 200.
 
 ## Pour le Meetup (démo live)
 
@@ -43,6 +51,6 @@ Voir `openai/math/lean/docs/107.md` (scope document) et `OAI/LinearAlgebra/Spect
 
 ## Liens
 
-- Lean 4 Web Editor : https://live.lean-lang.org/
+- Lean 4 Web Editor (officiel) : https://live.lean-lang.org/
 - Mathlib docs : https://leanprover-community.github.io/mathlib_docs/
 - openai/math (GitHub) : https://github.com/openai/math/tree/main/lean

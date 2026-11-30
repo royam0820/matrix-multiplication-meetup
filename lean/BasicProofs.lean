@@ -5,7 +5,8 @@ import Mathlib
 
 Fichier vérifié avec Lean 4 + Mathlib (voir `lean/README.md`).
 
-À ouvrir dans le Lean 4 Web Editor, ou compiler avec :
+À ouvrir dans le Lean 4 Web Editor (https://live.lean-lang.org/, version Mathlib),
+ou compiler avec :
 
     lake env lean lean/BasicProofs.lean
 -/
