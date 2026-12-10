@@ -161,6 +161,10 @@ def main() -> None:
             print("  Basculement sur --tiny...")
             tok, model = load_tiny_model()
 
+    print()
+    print(model)
+    print()
+
     inputs = tok(PROMPT, return_tensors="pt")
     print(f"  Tokens : {inputs['input_ids'].shape[1]}  (longueur séquence)")
 
@@ -168,16 +172,50 @@ def main() -> None:
     install_hooks(model, collector)
 
     with torch.no_grad():
-        _ = model(**inputs)
+        out = model(**inputs)
+
+    next_token_id = out.logits[0, -1].argmax()
+    print(f"  Prochain token prédit : {tok.decode(next_token_id)!r}\n")
+
+    n_tokens = inputs["input_ids"].shape[1]
+    pred_tok = tok.decode(next_token_id)
+    n_params_m = sum(p.numel() for p in model.parameters()) / 1e6
+    n_layers = model.config.n_layer
+    vocab_size = model.config.vocab_size
+    conv_calls = sum(1 for _, _, _, mt in collector.records if mt == "Conv1D")
+    lin_calls = sum(1 for _, _, _, mt in collector.records if mt == "Linear")
+    attn_matmuls = 2 * n_layers
+    total_ops = conv_calls + attn_matmuls + lin_calls
+    total_gflops = sum(
+        flops_gemm(ins[0] * ins[1] if len(ins) >= 2 else 1, ins[-1], outs[-1]) / 1e9
+        for _, ins, outs, mt in collector.records
+        if mt in ("Linear", "Conv1D")
+    )
 
     report(collector.records)
     collector.remove()
 
-    print("  Point pédagogique :")
-    print("    • Chaque Linear/Conv1D est une multiplication matricielle (GEMM).")
-    print("    • L'attention = Q,K,V projections (c_attn) + matmul attention + sortie (c_proj).")
-    print("    • Le FFN = deux GEMM (c_fc up + c_proj down) avec GELU entre les deux.")
-    print("    • Un LLM, c'est 95 % de GEMM. Améliorer le GEMM, c'est améliorer l'IA.")
+    print("=" * 54)
+    print("  CE QUE NOUS VENONS DE DÉMONTRER")
+    print("=" * 54)
+    print(f'  Entrée     : "{PROMPT}" ({n_tokens} tokens)')
+    print(f'  Prédiction : "{pred_tok}"')
+    print()
+    print("  Pour prédire UN SEUL token, le modèle mobilise :")
+    print(f"    • {n_params_m:.0f} millions de paramètres · {n_layers} blocs Transformer")
+    print(f"    • {conv_calls:>2} projections matricielles (Conv1D)")
+    print(f"    • {attn_matmuls:>2} produits internes à l'attention (Q·Kᵀ, Attn·V)")
+    print(f"    • {lin_calls:>2} projection finale vers le vocabulaire ({vocab_size:,})")
+    print("    " + "-" * 50)
+    print(f"      {total_ops:>2} opérations matricielles au total")
+    print()
+    print(f"  Coût des {conv_calls + lin_calls} projections recensées :")
+    print(f"    {total_gflops:.3f} GFLOPs  ≈  {total_gflops:.1f} milliard d'opérations !")
+    print()
+    print("  → Un LLM, c'est ~95 % de multiplications matricielles.")
+    print("  → Optimiser le produit matriciel, c'est potentiellement")
+    print("    accélérer l'IA, réduire les coûts et l'énergie.")
+    print("=" * 54)
 
 
 if __name__ == "__main__":
