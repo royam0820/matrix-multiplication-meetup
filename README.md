@@ -25,7 +25,7 @@ Kit de démonstration pour le Meetup Fastai-FR.
 | `app/streamlit_app.py` | même simulateur en Python | alternative si vous préférez Streamlit |
 | `lean/` | preuves Lean 4 / Mathlib | vérifier : la preuve formelle comme juge |
 | `agents/lean_prover.py` | boucle LLM → Lean → erreurs → correction | l'IA qui se fait corriger par un vérificateur |
-| `notebooks/` | les 4 démos en notebooks | reproduction par les participants |
+| `notebooks/` | les 4 démos en notebooks + `alphatensor_factorisations.ipynb` (factorisations DeepMind) | reproduction par les participants et exploration d'AlphaTensor |
 | `DEMO_LIVE_NOTES.md` | déroulé 2 h, minuté, avec plans B | le jour J |
 | `REFERENCES.md` | sources primaires | ne pas citer de mémoire |
 
@@ -83,6 +83,7 @@ Code : MIT. Voir `ATTRIBUTION.md` pour les sources, les figures et les citations
 | `demo/complexity.py` | ✅ exécuté, `out/complexite.png` générée |
 | `demo/gpt2_matrices.py` | ✅ exécuté, 49 GEMM mesurés sur GPT-2 small |
 | `notebooks/01-04` | ✅ exécutés de bout en bout (nbclient) |
+| `notebooks/alphatensor_factorisations.ipynb` | ➕ ajouté le 10/12/2026 — chargement et vérification des factorisations officielles d'AlphaTensor (DeepMind) |
 | `app/simulateur.html` | ✅ JS validé syntaxiquement — à ouvrir dans un navigateur pour le rendu |
 | `app/streamlit_app.py` | ✅ lancé (Streamlit 1.67, `AppTest` sans exception) — slider testé aux deux bornes |
 | `lean/*.lean` | ✅ **compilés** le 25/11/2026 (Lean 4.37.0-rc1 + Mathlib cf28751) |
