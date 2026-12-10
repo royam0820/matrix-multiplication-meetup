@@ -29,6 +29,7 @@
   .metric { background: var(--navy); color: var(--cream); padding: 16px; border-radius: 8px; text-align: center; }
   .metric .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; }
   .metric .val { font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+  .metric .sub { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
   .quiz { border-top: 1px solid #e8e4dc; padding-top: 16px; }
   .q { margin-bottom: 16px; padding: 12px; background: #faf9f6; border-radius: 8px; }
   .q p { margin: 0 0 8px; font-weight: 600; }
@@ -141,6 +142,26 @@ function human(n) {
   return n.toExponential(2);
 }
 
+function fmtFrench(x) {
+  if (x < 1e6) return Math.round(x).toLocaleString('fr-FR');
+  const f = (v) => (v >= 100 ? Math.round(v).toString() : v.toFixed(1).replace('.', ','));
+  if (x < 1e9)  return '≈ ' + f(x / 1e6)  + ' millions';
+  if (x < 1e12) return '≈ ' + f(x / 1e9)  + ' milliard' + (x >= 2e9 ? 's' : '');
+  if (x < 1e15) return '≈ ' + f(x / 1e12) + ' mille milliards';
+  if (x < 1e18) return '≈ ' + f(x / 1e15) + ' million' + (x >= 2e15 ? 's' : '') + ' de milliards';
+  if (x < 1e21) return '≈ ' + f(x / 1e18) + ' milliard' + (x >= 2e18 ? 's' : '') + ' de milliards';
+  return Math.floor(Math.log10(x)) + ' zéros';
+}
+
+function fmtRatioSub(r, extra) {
+  let base;
+  if (r <= 1.01) base = 'référence';
+  else if (r < 1e3) base = (r >= 10 ? Math.round(r) : r.toFixed(1).replace('.', ',')) + ' fois moins';
+  else if (r < 1e6) base = '≈ ' + Math.round(r / 1e3).toLocaleString('fr-FR') + ' mille fois moins';
+  else base = fmtFrench(r) + ' fois moins';
+  return extra ? base + '<br>(' + extra + ')' : base;
+}
+
 function update() {
   const exp = parseFloat(document.getElementById('n').value);
   const n = Math.pow(10, exp);
@@ -154,6 +175,7 @@ function update() {
   ratios.innerHTML = '';
 
   const school = Math.pow(n, 3);
+  const recVal = Math.pow(n, 2.371177);
   NAMES.forEach((name, i) => {
     const w = EXPO[name];
     const val = Math.pow(n, w);
@@ -161,13 +183,20 @@ function update() {
     const div = document.createElement('div');
     div.className = 'metric';
     div.style.borderLeft = '4px solid ' + COLORS[i];
-    div.innerHTML = '<div class="label">' + name + '</div><div class="val">' + fmt(val) + '</div>';
+    div.innerHTML =
+      '<div class="label">' + name + '</div>' +
+      '<div class="val">' + fmt(val) + '</div>' +
+      '<div class="sub">' + fmtFrench(val) + '</div>';
     metrics.appendChild(div);
 
+    const extra = i === 3 ? '×' + (recVal / val).toFixed(1).replace('.', ',') + ' vs record 2,37' : '';
     const rdiv = document.createElement('div');
     rdiv.className = 'metric';
     rdiv.style.borderLeft = '4px solid ' + COLORS[i];
-    rdiv.innerHTML = '<div class="label">Gain vs scolaire</div><div class="val">×' + ratio.toFixed(1) + '</div>';
+    rdiv.innerHTML =
+      '<div class="label">Gain vs scolaire</div>' +
+      '<div class="val">×' + (ratio >= 1e6 ? fmt(ratio) : ratio.toFixed(1)) + '</div>' +
+      '<div class="sub">' + fmtRatioSub(ratio, extra) + '</div>';
     ratios.appendChild(rdiv);
   });
 }

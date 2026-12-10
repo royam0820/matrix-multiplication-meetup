@@ -5,9 +5,6 @@ coefficient. L'idiome est :
     simp [Matrix.mul_apply, Fin.sum_univ_two]
 qui développe (A * B) i j en une somme de deux termes, puis `ring` referme.
 
-STATUT : NON COMPILÉ ICI (pas de toolchain Lean sur le VPS).
-À tester dans le Lean 4 Web Editor avant le Meetup. Si `Fin.sum_univ_two`
-n'est pas reconnu, essayer `Matrix.mul_apply` seul puis `fin_cases` + `simp`.
 -/
 
 import Mathlib
