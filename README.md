@@ -13,6 +13,11 @@ Kit de démonstration pour le Meetup Fastai-FR.
 
 **Meetup : jeudi 10 décembre 2026, 19h00–21h00, en ligne (groupe Fastai-FR).**
 
+### Accès direct (sans installation)
+
+- **Présentation (PDF)** : [Lire les slides en ligne](https://royam0820.github.io/matrix-multiplication-meetup/slides/deck_9_4_meetup.pdf)
+- **Simulateur interactif** : [Ouvrir le simulateur](https://royam0820.github.io/matrix-multiplication-meetup/app/simulateur.html)
+
 ## Ce que contient le kit
 
 | Dossier | Contenu | Ce que ça démontre |
