@@ -3,7 +3,8 @@ DEMO_LIVE_NOTES.md
 DEMO_LIVE_NOTES_AMR.md
 PLAN_DECK.md
 lean/LIENS_DIRECTS.md
-slides/png/
+slides/*
+!slides/*.pdf
 out/*.txt
 *.log
 .venv/
